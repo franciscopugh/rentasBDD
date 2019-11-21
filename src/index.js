@@ -12,6 +12,7 @@ app.use(express.urlencoded({extends:false}));
 
 // Routes
 app.use(require('./routes/contribuyentes'));
+app.use(require('./routes/inmuebles'));
 
 // Server
 app.listen(app.get('port'), () => {
