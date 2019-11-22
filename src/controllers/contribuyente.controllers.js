@@ -16,20 +16,20 @@ const getContribuyenteById = async (req,res) => {
 }
 
 const createContribuyente = async (req,res) => {
-    const {dni, cuil, nombre, apellido, telefono, estado_civil, deuda} = req.body;
+    const {dni, cuil, nombre, apellido, telefono, estado_civil} = req.body;
     
-    const response = await pool.query('INSERT INTO contribuyente(dni, cuil, nombre, apellido, telefono, estado_civil, deuda) VALUES ($1, $2, $3, $4, $5, $6)', [dni, cuil, nombre, apellido, telefono, estado_civil]);
+    const response = await pool.query('INSERT INTO contribuyente(dni, cuil, nombre, apellido, telefono, estado_civil) VALUES ($1, $2, $3, $4, $5, $6)', [dni, cuil, nombre, apellido, telefono, estado_civil]);
     console.log(response);
     res.json({
         message: 'Contribuyente añadido',
         body: {
-            Contribuyente: {dni, cuil, nombre, apellido, telefono, estado_civil, deuda}
+            Contribuyente: {dni, cuil, nombre, apellido, telefono, estado_civil}
         }
     })
 };
 
 const updateContribuyente = async (req,res) => {
-    const {dni, cuil, nombre, apellido, telefono, estado_civil, deuda} = req.body;
+    const {dni, cuil, nombre, apellido, telefono, estado_civil } = req.body;
     
     const response = await pool.query('UPDATE contribuyente SET dni = $1, cuil = $2, nombre = $3, apellido = $4, telefono = $5, estado_civil = $6 WHERE id_contribuyente = $7', [
         dni,
@@ -44,17 +44,10 @@ const updateContribuyente = async (req,res) => {
     res.json('Contribuyente actualizado');
 };
 
-const deleteContribuyente = async (req,res) => {
-    const response = await pool.query('DELETE FROM contribuyente WHERE id_contribuyente= $1', [req.params.id]);
-    console.log(response);
-    res.json(`Contribuyente ${req.params.id} eliminado`);
-};
-
 module.exports = {
     getContribuyentes, 
     getContribuyentesConDeudas,
     getContribuyenteById,
     createContribuyente,
-    updateContribuyente,
-    deleteContribuyente 
+    updateContribuyente
 }

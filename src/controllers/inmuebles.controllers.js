@@ -11,27 +11,30 @@ const getInmuebleById = async (req,res) => {
 }
 
 const createInmueble = async (req,res) => {
-    const {id_zona, tipo, dimension_terreno, dimension_edificado, direccion} = req.body;
+    const {id_zona, tipo, dimension_terreno, dimension_edificado, calle, nro_calle, piso, departamento} = req.body;
     
-    const response = await pool.query('INSERT INTO inmueble(id_zona, tipo, dimension_terreno, dimension_edificado, direccion) VALUES ($1, $2, $3, $4, $5)', [id_zona, tipo, dimension_terreno, dimension_edificado, direccion]);
+    const response = await pool.query('INSERT INTO inmueble(id_zona, tipo, dimension_terreno, dimension_edificado, calle, nro_calle, piso, departamento) VALUES ($1, $2, $3, $4, $5, $6, $7, $8)', [id_zona, tipo, dimension_terreno, dimension_edificado, calle, nro_cale, piso, departamento]);
     console.log(response);
     res.json({
         message: 'Inmueble añadido',
         body: {
-            Inmueble: {id_zona, tipo, dimension_terreno, dimension_edificado, direccion}
+            Inmueble: {id_zona, tipo, dimension_terreno, dimension_edificado, calle, nro_calle, piso, departamento}
         }
     })
 };
 
 const updateInmueble = async (req,res) => {
-    const {id_zona, tipo, dimension_terreno, dimension_edificado, dirreccion} = req.body;
+    const {id_zona, tipo, dimension_terreno, dimension_edificado, calle, nro_calle, piso, departamento} = req.body;
     
-    const response = await pool.query('UPDATE inmueble SET id_zona = $1, tipo = $2, dimension_terreno = $3, dimension_edificado = $4, direccion = $5 WHERE id_inmueble = $6', [
+    const response = await pool.query('UPDATE inmueble SET id_zona = $1, tipo = $2, dimension_terreno = $3, dimension_edificado = $4, calle = $5, nro_calle = $6, piso = $7, departamento = $8 WHERE id_inmueble = $9', [
         id_zona,
         tipo,
         dimension_terreno,
         dimension_edificado,
-        dirreccion,
+        calle,
+        nro_calle,
+        piso,
+        departamento,
         req.params.id
     ]);
     console.log(response);
