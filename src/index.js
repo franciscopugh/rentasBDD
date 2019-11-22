@@ -16,6 +16,9 @@ app.use(require('./routes/inmuebles'));
 app.use(require('./routes/tipo_inmuebles'));
 app.use(require('./routes/zonas'));
 app.use(require('./routes/contribuyente_inmueble'));
+app.use(require('./routes/estado_pago'));
+app.use(require('./routes/tipo_pago'));
+app.use(require('./routes/pago'));
 
 // Server
 app.listen(app.get('port'), () => {
