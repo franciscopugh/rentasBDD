@@ -21,59 +21,62 @@ CREATE TYPE type_medio_pago AS enum (
     'otro'    
 );
 CREATE TABLE estado_pago (
-    PRIMARY KEY id_estado_pago SERIAL,
+    id_estado_pago SERIAL PRIMARY KEY,
     tipo VARCHAR(30)
 );
 
 CREATE TABLE tipo_inmueble (
-    PRIMARY KEY id_tipo_inmueble SERIAL,
+    id_tipo_inmueble SERIAL PRIMARY KEY,
     tipo VARCHAR(40)
 );
 
 CREATE TABLE tipo_pago (
-    PRIMARY KEY id_tipo_pago SERIAL ,
+    id_tipo_pago SERIAL PRIMARY KEY,
     tipo VARCHAR(30)
 );
 
 CREATE TABLE contribuyente (
-    PRIMARY KEY id_contribuyente SERIAL,
+    id_contribuyente SERIAL PRIMARY KEY,
     dni int NOT NULL,
     cuil VARCHAR(30) NOT NULL,
     nombre VARCHAR(40) NOT NULL,
     apellido VARCHAR(40) NOT NULL,
     telefono VARCHAR(30),
-    estado_civil type_estado_civil,
+    estado_civil type_estado_civil
 );
 
 CREATE TABLE zona (
-    PRIMARY KEY id_zona SERIAL ,
+    id_zona SERIAL PRIMARY KEY,
     valor_mts_edificado float NOT NULL,
     valor_mts_terreno float NOT NULL
 );
 
 CREATE TABLE inmueble (
-    PRIMARY KEY id_inmueble SERIAL,
+    id_inmueble SERIAL PRIMARY KEY,
     id_zona int REFERENCES zona(id_zona),
     tipo int REFERENCES tipo_inmueble(id_tipo_inmueble),
     dimension_terreno float NOT NULL,
     dimension_edificado float,
     calle VARCHAR(40),
-    nro_cale int,
+    nro_calle int,
     piso int, 
     departamento int
 
 );
 
 CREATE TABLE contribuyente_inmueble (
-    PRIMARY KEY fecha_desde date,
-    PRIMARY KEY fecha_hasta date,
-    FOREIGN KEY (id_inmueble) REFERENCES inmueble(id_inmueble),
-    FOREIGN KEY (id_contribuyente) REFERENCES contribuyente(id_contribuyente)
+    fecha_desde date PRIMARY KEY,
+    fecha_hasta date,
+    id_inmueble int,
+    id_contribuyente int
 );
 
+ALTER TABLE contribuyente_inmueble ADD FOREIGN KEY (id_inmueble) REFERENCES inmueble(id_inmueble);
+ALTER TABLE contribuyente_inmueble ADD FOREIGN KEY (id_contribuyente) REFERENCES contribuyente(id_contribuyente);
+
 CREATE TABLE pago (
-    PRIMARY KEY id_pago SERIAL,
-    FOREIGN KEY (id_contribuyente) REFERENCES contribuyente(id_contribuyente),
+    id_pago SERIAL PRIMARY KEY,
+    id_contribuyente int,
     id_tipo_pago int REFERENCES tipo_pago(id_tipo_pago),
     medio_pago type_medio_pago,
     monto_total float NOT NULL,
@@ -82,44 +85,62 @@ CREATE TABLE pago (
 );
 
 CREATE TABLE plan_de_pago (
-    PRIMARY KEY id_plan_de_pago SERIAL,
-    FOREIGN KEY (id_contribuyente) REFERENCES contribuyente(id_contribuyente),
-    cantidad_cuentas int NOT NULL,
-    intereses float NOT NULL,
-    importe float NOT NULL, 
-    fecha_creacion date,
-    fecha_vencimiento date,
-
+    id_plan_de_pago SERIAL PRIMARY KEY,
+    id_contribuyente int,
+    fecha date
 );
 
+ALTER TABLE plan_de_pago ADD FOREIGN KEY (id_contribuyente) REFERENCES contribuyente(id_contribuyente);
+
+CREATE TABLE detalle_plan_de_pago (
+    renglon int PRIMARY KEY ,
+    id_plan_de_pago int,
+    fecha_vencimiento date NOT NULL,
+    cantidad_cuentas int NOT NULL,
+    intereses float NOT NULL,
+    importe float NOT NULL
+);
+
+ALTER TABLE detalle_plan_de_pago ADD FOREIGN KEY (id_plan_de_pago) REFERENCES plan_de_pago(id_plan_de_pago);
+
 CREATE TABLE cuenta (
-    PRIMARY KEY id_cuenta SERIAL,
-    FOREIGN KEY (Id_inmueble) REFERENCES inmueble(id_inmueble),
-    id_estado int REFERENCES estado_pago(id_estado_pago),
+    id_cuenta SERIAL PRIMARY KEY ,
+    renglon int REFERENCES detalle_plan_de_pago(renglon) NOT NULL,
+    id_estado int REFERENCES estado_pago(id_estado_pago) NOT NULL,
+    id_inmueble int NOT NULL,
     fecha_vencimiento date NOT NULL,
     año int NOT NULL,
     mes int NOT NULL
 );
 
+ALTER TABLE cuenta ADD FOREIGN KEY (id_inmueble) REFERENCES inmueble(id_inmueble);
+
 CREATE TABLE zona_importe (
-    PRIMARY KEY fecha_desde date,
-    PRIMARY KEY fecha_hasta date,
-    FOREIGN KEY (id_zona) REFERENCES zona(id_zona),
-    FOREIGN KEY (id_cuenta) REFERENCES cuenta(id_cuenta),
-    importe float NOT NULL,
+    fecha_desde date PRIMARY KEY,
+    id_zona int NOT NULL,
+    id_cuenta int NOT NULL,
+    fecha_hasta date,
+    importe float NOT NULL
 );
 
+ALTER TABLE zona_importe ADD FOREIGN KEY (id_zona) REFERENCES zona(id_zona);
+ALTER TABLE zona_importe ADD FOREIGN KEY (id_cuenta) REFERENCES cuenta(id_cuenta);
+
 CREATE TABLE servicio (
-    PRIMARY KEY id_servicio SERIA ,
+    id_servicio SERIAL PRIMARY KEY,
     nombre VARCHAR(40) NOT NULL,
     monto float NOT NULL,
     descripcion text
 );
 
 CREATE TABLE importe_servicio (
-    PRIMARY KEY fecha_desde date,
-    PRIMARY KEY fecha_hasta date,
-    FOREIGN KEY (id_servicio) REFERENCES servicio(id_servicio),
+    fecha_desde date PRIMARY KEY,
+    id_servicio int,
+    id_cuenta int,
     FOREIGN KEY (id_cuenta) REFERENCES cuenta(id_cuenta),
     importe float NOT NULL,
+    fecha_hasta date
 );
+
+ALTER TABLE importe_servicio ADD FOREIGN KEY (id_servicio) REFERENCES servicio(id_servicio);
+ALTER TABLE importe_servicio ADD FOREIGN KEY (id_cuenta) REFERENCES cuenta(id_cuenta);
