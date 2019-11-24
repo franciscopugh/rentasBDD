@@ -137,7 +137,6 @@ CREATE TABLE importe_servicio (
     fecha_desde date PRIMARY KEY,
     id_servicio int,
     id_cuenta int,
-    FOREIGN KEY (id_cuenta) REFERENCES cuenta(id_cuenta),
     importe float NOT NULL,
     fecha_hasta date
 );
