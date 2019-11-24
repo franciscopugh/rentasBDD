@@ -29,9 +29,10 @@ const createContribuyente = async (req,res) => {
 };
 
 const updateContribuyente = async (req,res) => {
-    const {dni, cuil, nombre, apellido, telefono, estado_civil } = req.body;
+    const {id_contribuyente, dni, cuil, nombre, apellido, telefono, estado_civil } = req.body;
     
-    const response = await pool.query('UPDATE contribuyente SET dni = $1, cuil = $2, nombre = $3, apellido = $4, telefono = $5, estado_civil = $6 WHERE id_contribuyente = $7', [
+    const response = await pool.query('UPDATE contribuyente SET id_contribuyente = $1, dni = $2, cuil = $3, nombre = $4, apellido = $5, telefono = $6, estado_civil = $7 WHERE id_contribuyente = $8', [
+        id_contribuyente,
         dni,
         cuil,
         nombre,

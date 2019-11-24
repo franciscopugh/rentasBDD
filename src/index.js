@@ -24,6 +24,7 @@ app.use(require('./routes/detalle_plan_de_pago'));
 app.use(require('./routes/cuenta'));
 app.use(require('./routes/servicio'));
 app.use(require('./routes/importe_servicio'));
+app.use(require('./routes/zona_importe'));
 
 // Server
 app.listen(app.get('port'), () => {

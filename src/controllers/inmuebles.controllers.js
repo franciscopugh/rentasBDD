@@ -26,7 +26,8 @@ const createInmueble = async (req,res) => {
 const updateInmueble = async (req,res) => {
     const {id_zona, tipo, dimension_terreno, dimension_edificado, calle, nro_calle, piso, departamento} = req.body;
     
-    const response = await pool.query('UPDATE inmueble SET id_zona = $1, tipo = $2, dimension_terreno = $3, dimension_edificado = $4, calle = $5, nro_calle = $6, piso = $7, departamento = $8 WHERE id_inmueble = $9', [
+    const response = await pool.query('UPDATE inmueble SET id_inmueble = $1, id_zona = $2, tipo = $3, dimension_terreno = $4, dimension_edificado = $5, calle = $6, nro_calle = $7, piso = $8, departamento = $9 WHERE id_inmueble = $10', [
+        id_inmueble,
         id_zona,
         tipo,
         dimension_terreno,
