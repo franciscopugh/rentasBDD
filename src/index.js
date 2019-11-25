@@ -1,13 +1,14 @@
 const express = require('express');
 const exphbs = require('express-handlebars');
 const path = require('path');
+const methodOverride = require('method-override');
 const flash = require('connect-flash');
 const session = require('express-session');
 const morgan = require('morgan');
 const app = express();
 
 // Settings
-app.set('port', 4003);
+app.set('port', 4010);
 app.set('views', path.join(__dirname, 'views'));
 app.engine('.hbs', exphbs({
     defaultLayout: 'main',
@@ -22,6 +23,7 @@ app.engine('.hbs', exphbs({
 app.use(morgan('dev'));
 app.use(express.json());
 app.use(express.urlencoded({extends:false}));
+app.use(methodOverride('_method'));
 app.use(session({
   secret: 'secret',
   resave: true,

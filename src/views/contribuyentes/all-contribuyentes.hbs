@@ -1,0 +1,28 @@
+
+<div class="row">
+  {{#each response}}
+  <div class="col-md-3 p-4">
+    <div class="card">
+      <div class="card-body">
+        <p> Contribuyente numero: {{id_contribuyente}}</p>
+        <p> Dni: {{ dni }}</p>
+        <p> Cuil: {{ cuil }}</p>
+        <p> Nombre: {{ nombre }}</p>
+        <p> Apellido: {{ apellido }}</p>
+        <p> Telefono: {{ telefono }}</p>
+        <p> Estado Civil: {{estado_civil}}</p>
+           <a href="/contribuyentes/{{id_contribuyente}}" class="btn btn-secondary btn-block"><i class="fas fa-edit fa-lg"></i></a>
+      </div>
+    </div>
+  </div>
+  {{else}}
+  <div class="card mx-auto text-center">
+    <div class="card-body text-center">
+      <h1>Hola</h1>
+      <p clsss="lead">No hay contribuyentes aun.</p>
+      <a href="/agregar-contribuyentes" class="btn btn-primary btn-block">Agregue Uno!</a>
+    </div>
+  </div>
+  {{/each}}
+</div>
+

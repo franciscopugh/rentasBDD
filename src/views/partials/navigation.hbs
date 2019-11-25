@@ -6,17 +6,37 @@
     <div class="collapse navbar-collapse" id="navbarNav">
         <ul class="navbar-nav">
             <li class="nav-item active">
-            <a class="nav-link" href="/"><i class="fas fa-home fa-lg"></i> Inicio <span class="sr-only">(current)</span></a>
+            <a class="nav-link" href="/"><i class="fas fa-home "> Inicio</i> <span class="sr-only">(current)</span></a>
             </li> 
         </ul>
         <ul class="navbar-nav ml-auto">
             <li class="nav-item dropdown">
                 <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                    <i class="fas fa-users"> Contribuyentes</i>
+                    <i class="fas fa-user"> Contribuyentes</i>
                 </a>
                 <div class="dropdown-menu" aria-labelledby="navbarDropdown">
-                    <a class="dropdown-item" ><i class="fas fa-book-open"></i> Todos los Contribuyentes</a>
-                    <a class="dropdown-item" ><i class="fas fa-plus-circle fa-lg"></i> Agregar un Contribuyente</a>
+                    <a class="dropdown-item" href="/contribuyentes" method="get"><i class="fas fa-users"> </i> Todos los Contribuyentes</a>
+                    <a class="dropdown-item" href="/agregar-contribuyentes"><i class="fas fa-user-plus" ></i> Agregar un Contribuyente</a>
+            </li>
+      </ul>
+      <ul class="navbar-nav ml-auto">
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    <i class="fas fa-city"> Inmuebles</i> 
+                </a>
+                <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                    <a class="dropdown-item" ><i class="fas fa-archive"></i> Todos los Inmuebles</a>
+                    <a class="dropdown-item" ><i class="fas fa-plus-circle fa-lg"></i> Agregar un Inmueble</a>
+            </li>
+      </ul>
+     <ul class="navbar-nav ml-auto">
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    <i class="fas fa-address-card"> Titulo de Propiedad</i> 
+                </a>
+                <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                    <a class="dropdown-item" ><i class="fas fa-book-open"></i> Todos los Titulos de Propiedad</a>
+                    <a class="dropdown-item" ><i class="fas fa-plus"></i> Agregar un Titulo de propiedad</a>
             </li>
       </ul>
     </div>
